@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#060608">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Nora Saber</title>
+<style>/*FONTS*/
+
+:root{
+  --ink:#f6f1e6;
+  --muted:#a9a294;
+  --dim:#8d8577;
+  --gold:#d6b25e;
+  --gold-hi:#f6ecc4;
+  --gold-lo:#a5802f;
+  --line:rgba(214,178,94,.16);
+  --panel:#121214;
+  --panel-2:#0d0d0f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{
+  background:#060608;color:var(--ink);
+  font-family:'Amiri','Noto Naskh Arabic',serif;
+  font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none;user-select:none;
+  overscroll-behavior:none;
+  overflow:hidden;
+}
+.glow{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 520px at 50% -14%, rgba(214,178,94,.17) 0%, rgba(214,178,94,.05) 45%, transparent 72%),
+    radial-gradient(600px 420px at 100% 108%, rgba(214,178,94,.07) 0%, transparent 70%);
+}
+button{
+  font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;
+  cursor:pointer;
+}
+svg{display:block}
+
+/* ---------- home ---------- */
+.screen{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;
+  height:100dvh;height:100vh;
+}
+#home{padding-top:env(safe-area-inset-top)}
+header.bar{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:20px 20px 12px;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{
+  width:44px;height:44px;flex:0 0 auto;border-radius:14px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,var(--panel),var(--panel-2));
+  display:grid;place-items:center;
+  box-shadow:0 10px 22px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.02);
+  color:var(--gold);
+}
+.mark svg{width:22px;height:22px}
+h1{
+  margin:0;font-size:25px;font-weight:700;line-height:1.1;letter-spacing:.4px;
+  white-space:nowrap;
+  background:linear-gradient(120deg,#f4e6b6 0%,#d6b25e 46%,#a5802f 88%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{margin:3px 0 0;font-size:12px;color:var(--dim);line-height:1.2}
+.add{
+  width:46px;height:46px;flex:0 0 auto;border-radius:50%;
+  display:grid;place-items:center;color:#151006;
+  background:linear-gradient(135deg,#f6ecc4 0%,#d6b25e 46%,#a5802f 84%);
+  box-shadow:0 10px 24px rgba(214,178,94,.26), inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform .12s ease;
+}
+.add:active{transform:scale(.94)}
+.add svg{width:23px;height:23px}
+.hairline{height:1px;margin:0 20px;background:linear-gradient(90deg,transparent,rgba(214,178,94,.22),transparent)}
+
+#list{
+  flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  list-style:none;margin:0;padding:16px 16px 34px;
+}
+#list::-webkit-scrollbar{width:0}
+.card{
+  background:linear-gradient(180deg,var(--panel),var(--panel-2));
+  border:1px solid var(--line);border-radius:18px;
+  padding:15px 16px 13px;margin:0 0 12px;
+  box-shadow:0 12px 26px rgba(0,0,0,.45);
+  transition:transform .12s ease,border-color .2s ease;
+}
+.card:active{transform:scale(.988);border-color:rgba(214,178,94,.3)}
+.card .t{
+  font-size:17.5px;font-weight:700;color:var(--ink);line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+}
+.card .p{
+  margin-top:5px;font-size:13.5px;color:var(--muted);line-height:1.8;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  white-space:pre-wrap;
+}
+.card .d{
+  margin-top:9px;font-size:11px;color:var(--dim);
+  display:flex;align-items:center;gap:7px;
+}
+.card .d i{
+  width:4px;height:4px;border-radius:50%;background:rgba(214,178,94,.55);
+  display:block;flex:0 0 auto;
+}
+#sentinel{height:1px;list-style:none;padding:0;margin:0}
+
+.empty{
+  display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;padding:0 40px 60px;text-align:center;
+}
+.empty.on{display:flex}
+.empty .art{color:rgba(214,178,94,.5)}
+.empty .art svg{width:62px;height:62px}
+.empty h2{margin:0;font-size:19px;font-weight:700;color:var(--ink)}
+.empty p{margin:0;font-size:13.5px;color:var(--dim);line-height:1.8}
+
+/* ---------- editor ---------- */
+#editor{
+  position:fixed;inset:0;z-index:20;
+  display:flex;flex-direction:column;
+  background:#060608;
+  transform:translateY(100%);
+  transition:transform .3s cubic-bezier(.22,.8,.24,1);
+  padding-top:env(safe-area-inset-top);
+}
+#editor.on{transform:translateY(0)}
+#editor .bar{padding:14px 16px 10px;justify-content:space-between}
+.icon{
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+  border:1px solid transparent;color:#cfc6b6;
+  transition:background .15s ease,color .15s ease;
+}
+.icon:active{background:rgba(214,178,94,.12)}
+.icon svg{width:22px;height:22px}
+.icon.danger{color:#c98a6a}
+.status{
+  font-size:11.5px;color:var(--gold);opacity:0;transition:opacity .25s ease;
+  letter-spacing:.2px;
+}
+.status.on{opacity:1}
+#text{
+  flex:1;width:100%;border:0;outline:0;background:transparent;color:var(--ink);
+  font-family:inherit;font-size:18.5px;line-height:2.05;
+  padding:8px 20px calc(28px + env(safe-area-inset-bottom));
+  resize:none;direction:rtl;text-align:right;
+  -webkit-user-select:text;user-select:text;
+  caret-color:var(--gold);
+}
+#text::placeholder{color:#5f5a51}
+
+/* ---------- delete sheet ---------- */
+.sheet-wrap{
+  position:fixed;inset:0;z-index:30;
+  background:rgba(0,0,0,.62);
+  opacity:0;pointer-events:none;transition:opacity .22s ease;
+  display:flex;align-items:flex-end;
+}
+.sheet-wrap.on{opacity:1;pointer-events:auto}
+.sheet{
+  width:100%;background:#101012;
+  border:1px solid rgba(214,178,94,.22);border-bottom:0;
+  border-radius:24px 24px 0 0;
+  padding:24px 22px calc(22px + env(safe-area-inset-bottom));
+  box-shadow:0 -20px 50px rgba(0,0,0,.6);
+  transform:translateY(14px);transition:transform .22s ease;
+}
+.sheet-wrap.on .sheet{transform:translateY(0)}
+.sheet h2{margin:0;font-size:19px;font-weight:700}
+.sheet p{margin:7px 0 20px;font-size:13.5px;color:var(--dim)}
+.sheet .row{display:flex;gap:12px}
+.sheet .row button{
+  flex:1;height:50px;border-radius:16px;font-size:16px;font-weight:700;
+  display:grid;place-items:center;
+}
+.btn-ghost{border:1px solid var(--line);color:#cfc6b6;background:rgba(255,255,255,.02)}
+.btn-danger{background:linear-gradient(135deg,#e8b48f,#c0764e 60%,#8f4f2e);color:#160d06;
+  box-shadow:0 10px 24px rgba(192,118,78,.24)}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<main id="home" class="screen">
+  <header class="bar">
+    <div class="brand">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4.6" y="3.4" width="14.8" height="17.2" rx="3.2"/>
+          <path d="M8.6 9.1h6.8M8.6 12.6h6.8M8.6 16.1h4.1"/>
+        </svg>
+      </span>
+      <div>
+        <h1>Nora Saber</h1>
+        <p class="sub" id="count">مفيش ملاحظات</p>
+      </div>
+    </div>
+    <button class="add" id="add" aria-label="ملاحظة جديدة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+        <path d="M12 5.2v13.6M5.2 12h13.6"/>
+      </svg>
+    </button>
+  </header>
+  <div class="hairline"></div>
+
+  <ul id="list"><li id="sentinel" aria-hidden="true"></li></ul>
+  <div class="empty" id="empty">
+    <div class="art">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4.6" y="3.4" width="14.8" height="17.2" rx="3.2"/>
+        <path d="M8.6 9.1h6.8M8.6 12.6h6.8M8.6 16.1h4.1"/>
+      </svg>
+    </div>
+    <h2>مفيش ملاحظات لسه</h2>
+    <p>دوس + واكتب أول حاجة</p>
+  </div>
+</main>
+
+<section id="editor" aria-hidden="true">
+  <header class="bar">
+    <button class="icon" id="back" aria-label="رجوع">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9.5 5.5 16 12l-6.5 6.5"/>
+      </svg>
+    </button>
+    <span class="status" id="status">محفوظ</span>
+    <button class="icon danger" id="del" aria-label="امسح">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4.5 6.8h15M9.4 6.8V4.9h5.2v1.9M6.6 6.8l.8 12.1h9.2l.8-12.1M10.2 10.4v5.4M13.8 10.4v5.4"/>
+      </svg>
+    </button>
+  </header>
+  <textarea id="text" placeholder="اكتب هنا…" spellcheck="false" autocapitalize="sentences" autocomplete="off"></textarea>
+</section>
+
+<div class="sheet-wrap" id="sheet">
+  <div class="sheet">
+    <h2>تمسح الملاحظة؟</h2>
+    <p>مش هترجع تاني.</p>
+    <div class="row">
+      <button class="btn-ghost" id="delNo">إلغاء</button>
+      <button class="btn-danger" id="delYes">امسح</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var KEY = 'not.v1';
+  var CHUNK = 40;
+
+  var notes = [];
+  var editingId = null;
+  var shown = 0;
+  var saveTimer = null;
+  var statusTimer = null;
+
+  var $list = document.getElementById('list');
+  var $empty = document.getElementById('empty');
+  var $count = document.getElementById('count');
+  var $editor = document.getElementById('editor');
+  var $text = document.getElementById('text');
+  var $status = document.getElementById('status');
+  var $sheet = document.getElementById('sheet');
+  var $sentinel = document.getElementById('sentinel');
+
+  var AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; });
+  }
+
+  var dayFmt = new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long' });
+  var dayYearFmt = new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
+  var timeFmt = new Intl.DateTimeFormat('ar-EG', { hour: 'numeric', minute: '2-digit' });
+
+  function sameDay(a, b) {
+    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  }
+  function when(ts) {
+    var d = new Date(ts), now = new Date();
+    if (sameDay(d, now)) return 'النهاردة ' + timeFmt.format(d);
+    var y = new Date(now.getTime() - 86400000);
+    if (sameDay(d, y)) return 'امبارح ' + timeFmt.format(d);
+    if (d.getFullYear() === now.getFullYear()) return dayFmt.format(d);
+    return dayYearFmt.format(d);
+  }
+  function countText(n) {
+    if (!n) return 'مفيش ملاحظات';
+    if (n === 1) return 'ملاحظة واحدة';
+    if (n === 2) return 'ملاحظتين';
+    if (n <= 10) return ar(n) + ' ملاحظات';
+    return ar(n) + ' ملاحظة';
+  }
+
+  /* ---------- storage ---------- */
+  function load() {
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) { raw = null; }
+    var out = [];
+    if (raw) {
+      try {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          for (var i = 0; i < parsed.length; i++) {
+            var n = parsed[i];
+            if (n && typeof n.text === 'string') {
+              out.push({
+                id: String(n.id || (i + 1)),
+                text: n.text,
+                at: Number(n.at) || Date.now()
+              });
+            }
+          }
+        }
+      } catch (e) { out = []; }
+    }
+    out.sort(function (a, b) { return b.at - a.at; });
+    return out;
+  }
+
+  function persist() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(notes));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function touch(id) {
+    var n = find(id);
+    if (n) { n.at = Date.now(); }
+  }
+  function find(id) {
+    for (var i = 0; i < notes.length; i++) { if (notes[i].id === id) return notes[i]; }
+    return null;
+  }
+  function sortNotes() {
+    notes.sort(function (a, b) { return b.at - a.at; });
+  }
+
+  /* ---------- list ---------- */
+  function firstLine(text) {
+    var t = text.replace(/^\s+/, '');
+    var nl = t.indexOf('\n');
+    var line = nl === -1 ? t : t.slice(0, nl);
+    line = line.replace(/\s+$/, '');
+    return line || t.replace(/\s+/g, ' ').slice(0, 60) || 'ملاحظة فاضية';
+  }
+  function restText(text) {
+    var nl = text.indexOf('\n');
+    if (nl === -1) return '';
+    return text.slice(nl + 1).replace(/^\s+/, '').replace(/\s+$/, '');
+  }
+
+  function cardFor(note) {
+    var li = document.createElement('li');
+    li.className = 'card';
+    li.setAttribute('data-id', note.id);
+    li.setAttribute('role', 'button');
+
+    var t = document.createElement('div');
+    t.className = 't';
+    t.textContent = firstLine(note.text);
+    li.appendChild(t);
+
+    var rest = restText(note.text);
+    if (rest) {
+      var p = document.createElement('div');
+      p.className = 'p';
+      p.textContent = rest;
+      li.appendChild(p);
+    }
+
+    var d = document.createElement('div');
+    d.className = 'd';
+    var dot = document.createElement('i');
+    d.appendChild(dot);
+    var span = document.createElement('span');
+    span.textContent = when(note.at);
+    d.appendChild(span);
+    li.appendChild(d);
+
+    li.addEventListener('click', function () { openEditor(note.id); });
+    return li;
+  }
+
+  function renderList() {
+    $list.textContent = '';
+    $list.appendChild($sentinel);
+    shown = 0;
+    var has = notes.length > 0;
+    $empty.classList.toggle('on', !has);
+    $list.style.display = has ? '' : 'none';
+    $count.textContent = countText(notes.length);
+    if (has) renderMore();
+  }
+
+  function renderMore() {
+    var frag = document.createDocumentFragment();
+    var end = Math.min(shown + CHUNK, notes.length);
+    for (var i = shown; i < end; i++) frag.appendChild(cardFor(notes[i]));
+    shown = end;
+    $list.insertBefore(frag, $sentinel);
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting && shown < notes.length) renderMore();
+    }, { root: $list, rootMargin: '600px' }).observe($sentinel);
+  } else {
+    $list.addEventListener('scroll', function () {
+      if ($list.scrollTop + $list.clientHeight > $list.scrollHeight - 700 && shown < notes.length) renderMore();
+    });
+  }
+
+  /* ---------- editor ---------- */
+  function setStatus(text, keep) {
+    $status.textContent = text;
+    $status.classList.add('on');
+    if (statusTimer) clearTimeout(statusTimer);
+    if (!keep) {
+      statusTimer = setTimeout(function () { $status.classList.remove('on'); }, 1400);
+    }
+  }
+
+  function openEditor(id) {
+    var note = id ? find(id) : null;
+    editingId = note ? note.id : null;
+    $text.value = note ? note.text : '';
+    $editor.classList.add('on');
+    $editor.setAttribute('aria-hidden', 'false');
+    $status.classList.remove('on');
+    setTimeout(function () {
+      $text.focus();
+      var end = $text.value.length;
+      try { $text.setSelectionRange(end, end); } catch (e) {}
+      $text.scrollTop = 0;
+    }, 60);
+  }
+
+  function flush() {
+    if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+    if (editingId === null) return;
+    var note = find(editingId);
+    var value = $text.value;
+    if (!note) {
+      if (!value.replace(/\s+/g, '')) return;
+      note = { id: 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), text: value, at: Date.now() };
+      notes.push(note);
+      editingId = note.id;
+    } else {
+      if (value === note.text) return;
+      note.text = value;
+      note.at = Date.now();
+    }
+    persist();
+  }
+
+  function closeEditor() {
+    flush();
+    var id = editingId;
+    editingId = null;
+
+    if (id) {
+      var note = find(id);
+      if (note && !note.text.replace(/\s+/g, '')) {
+        notes = notes.filter(function (n) { return n.id !== id; });
+        persist();
+      }
+    }
+
+    sortNotes();
+    $editor.classList.remove('on');
+    $editor.setAttribute('aria-hidden', 'true');
+    $text.blur();
+    renderList();
+  }
+
+  $text.addEventListener('input', function () {
+    if (editingId === null) {
+      var value = $text.value;
+      if (!value.replace(/\s+/g, '')) return;
+      var note = { id: 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), text: value, at: Date.now() };
+      notes.push(note);
+      editingId = note.id;
+    } else {
+      var n = find(editingId);
+      if (n) { n.text = $text.value; n.at = Date.now(); }
+    }
+    setStatus('بيتحفظ…', true);
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      saveTimer = null;
+      if (persist()) setStatus('محفوظ', false);
+      else setStatus('مساحة التخزين اتملت', false);
+    }, 400);
+  });
+
+  document.getElementById('add').addEventListener('click', function () { openEditor(null); });
+  document.getElementById('back').addEventListener('click', function () { closeEditor(); });
+
+  function openSheet() {
+    if (editingId === null) return;
+    $sheet.classList.add('on');
+  }
+  function closeSheet() {
+    $sheet.classList.remove('on');
+  }
+
+  /* The phone's back button asks this first: the confirm sheet closes, then the
+     note, and only when nothing is open does the app itself close. */
+  window.__back = function () {
+    if ($sheet.classList.contains('on')) { closeSheet(); return '1'; }
+    if ($editor.classList.contains('on')) { closeEditor(); return '1'; }
+    return '0';
+  };
+
+  document.getElementById('del').addEventListener('click', openSheet);
+  document.getElementById('delNo').addEventListener('click', closeSheet);
+  document.getElementById('delYes').addEventListener('click', function () {
+    var id = editingId;
+    notes = notes.filter(function (n) { return n.id !== id; });
+    editingId = null;
+    if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+    persist();
+    $sheet.classList.remove('on');
+    $text.value = '';
+    sortNotes();
+    $editor.classList.remove('on');
+    $editor.setAttribute('aria-hidden', 'true');
+    renderList();
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') flush();
+  });
+  window.addEventListener('pagehide', flush);
+
+  /* ---------- start ---------- */
+  notes = load();
+  renderList();
+})();
+</script>
+</body>
+</html>
